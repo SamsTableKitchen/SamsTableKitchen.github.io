@@ -1,451 +1,525 @@
 // Recipe list for the Recipes page search. Add one object per new recipe.
 // category becomes a filter chip automatically. Optional "img" shows a photo on the card.
+// Optional: kitchenTest, liked, min (total minutes), by, blurb, published (YYYY-MM-DD).
 const RECIPES=[
-{
- "url": "posts/recipes/southern-deviled-eggs.html",
- "title": "Southern Deviled Eggs",
- "category": "Sides",
- "tags": [
-  "deviled eggs",
-  "southern",
-  "eggs",
-  "smoked",
-  "pellet grill",
-  "appetizer",
-  "barbecue",
-  "vegetarian"
- ],
- "ingredients": [
-  "eggs",
-  "mayo",
-  "sweet pickle relish",
-  "yellow mustard",
-  "apple cider vinegar",
-  "salt",
-  "black pepper",
-  "pickled jalapeños",
-  "chives",
-  "paprika"
- ],
- "desc": "This is one of the recipes I like, and it came out great. Classic Southern deviled eggs with a smoker option. Recipe by Malcom Reed at HowToBBQRight."
-},
-{
- "url": "posts/recipes/slow-cooker-mac-and-cheese.html",
- "title": "Slow Cooker Mac and Cheese",
- "category": "Sides",
- "tags": [
-  "mac and cheese",
-  "slow cooker",
-  "pasta",
-  "comfort food",
-  "side",
-  "cheddar",
-  "Velveeta",
-  "vegetarian"
- ],
- "ingredients": [
-  "elbow macaroni",
-  "olive oil",
-  "butter",
-  "evaporated milk",
-  "milk",
-  "kosher salt",
-  "mustard powder",
-  "smoked paprika",
-  "black pepper",
-  "cheddar",
-  "Velveeta"
- ],
- "desc": "Creamy slow cooker mac and cheese with cheddar and Velveeta. A Sam's Table original."
-},
-{
- "url": "posts/recipes/yellow-curry-seared-chicken.html",
- "title": "Yellow Chicken Curry",
- "category": "Mains",
- "tags": [
-  "yellow curry",
-  "chicken",
-  "Thai",
-  "coconut milk",
-  "bone-in",
-  "thighs",
-  "drumsticks",
-  "oven"
- ],
- "ingredients": [
-  "chicken",
-  "onion",
-  "potatoes",
-  "carrot",
-  "yellow curry paste",
-  "ginger",
-  "garlic",
-  "coconut milk",
-  "cornstarch",
-  "fish sauce",
-  "lime",
-  "brown sugar",
-  "rice",
-  "cilantro"
- ],
- "desc": "Yellow curry with seared bone-in chicken thighs and drumsticks, finished in the oven. Adapted from Tastes Better From Scratch."
-},
-{
- "url": "posts/recipes/pumpkin-bread.html",
- "title": "Pumpkin Bread",
- "category": "Baking",
- "tags": [
-  "pumpkin bread",
-  "chocolate chips",
-  "baking",
-  "quick bread",
-  "pumpkin"
- ],
- "ingredients": [
-  "pumpkin",
-  "butter",
-  "oil",
-  "sugar",
-  "brown sugar",
-  "eggs",
-  "vanilla",
-  "flour",
-  "baking soda",
-  "baking powder",
-  "cinnamon",
-  "nutmeg",
-  "ginger",
-  "cloves",
-  "chocolate chips"
- ],
- "desc": "Moist pumpkin bread with chocolate chips, baked in two loaves. Adapted from Natasha Kravchuk of Natasha’s Kitchen banana bread."
-},
-{
- "url": "posts/recipes/chicken-alla-cacciatore.html",
- "title": "Chicken alla Cacciatore",
- "category": "Mains",
- "tags": [
-  "chicken",
-  "cacciatore",
-  "italian",
-  "braise",
-  "tomato",
-  "hunter-style"
- ],
- "ingredients": [
-  "chicken",
-  "flour",
-  "onion",
-  "green bell pepper",
-  "celery",
-  "carrot",
-  "garlic",
-  "white wine",
-  "tomatoes",
-  "tomato paste",
-  "basil",
-  "bay leaf"
- ],
- "desc": "Bone-in chicken legs and thighs braised in a tomato, pepper, and wine sauce. Adapted from a CSN culinary class recipe."
-},
-{
- "url": "posts/recipes/potato-buns.html",
- "title": "Potato Buns",
- "category": "Baking",
- "tags": [
-  "potato buns",
-  "smashburger",
-  "bread",
-  "baking",
-  "burger buns"
- ],
- "ingredients": [
-  "potato flakes",
-  "bread flour",
-  "yeast",
-  "sugar",
-  "salt",
-  "eggs",
-  "butter"
- ],
- "desc": "Soft potato buns made for smash or regular burgers. Recipe by ALF’s Kitchen on YouTube."
-},
-{
- "url": "posts/recipes/bbq-chicken-drumsticks.html",
- "title": "BBQ Chicken Drumsticks",
- "img": "images/bbq-chicken-drumsticks-v2.webp",
- "category": "Mains",
- "tags": [
-  "bbq",
-  "chicken",
-  "drumsticks",
-  "pellet grill",
-  "brine"
- ],
- "ingredients": [
-  "chicken drumsticks",
-  "brine",
-  "bbq sauce"
- ],
- "desc": "Juicy BBQ chicken drumsticks, brined then smoked or oven-roasted and sauced."
-},
-{
- "url": "posts/recipes/chocolate-chip-banana-bread.html",
- "title": "Chocolate Chip Banana Bread",
- "img": "images/banana-bread-chocolate-chip-v1.webp",
- "category": "Baking",
- "tags": [
-  "banana bread",
-  "chocolate chips",
-  "baking",
-  "no nuts"
- ],
- "ingredients": [
-  "bananas",
-  "butter",
-  "sugar",
-  "eggs",
-  "flour",
-  "baking soda",
-  "salt",
-  "vanilla",
-  "raisins",
-  "mini chocolate chips"
- ],
- "desc": "Moist banana bread with mini chocolate chips, adapted from Natasha Kravchuk of Natasha’s Kitchen."
-},
-{
- "url": "posts/recipes/smoked-whole-bbq-chicken.html",
- "title": "Smoked Whole BBQ Chicken",
- "img": "images/smoked-whole-chicken-board-v2.webp",
- "category": "Mains",
- "tags": [
-  "smoked chicken",
-  "bbq",
-  "pellet grill",
-  "whole chicken",
-  "spatchcock"
- ],
- "ingredients": [
-  "whole chicken",
-  "brine",
-  "bbq seasoning",
-  "bbq sauce"
- ],
- "desc": "Brined, spatchcocked whole chicken smoked at 325°F and glazed with BBQ sauce."
-},
-{
- "url": "posts/recipes/chicken-or-turkey-brine.html",
- "title": "Chicken or Turkey Brine",
- "category": "Sauces",
- "tags": [
-  "brine",
-  "chicken",
-  "turkey",
-  "smoking",
-  "make ahead"
- ],
- "ingredients": [
-  "kosher salt",
-  "sugar",
-  "granulated garlic",
-  "black pepper",
-  "onion powder",
-  "paprika",
-  "thyme",
-  "sage",
-  "celery seed"
- ],
- "desc": "My make-ahead brine mix for juicy smoked or roasted chicken and turkey."
-},
-{
- "url": "posts/recipes/homemade-90s-kraft-powder.html",
- "title": "Homemade 90s Kraft Powder",
- "category": "Sauces",
- "tags": [
-  "kraft",
-  "mac and cheese",
-  "cheese powder",
-  "copycat",
-  "pantry"
- ],
- "ingredients": [
-  "skim milk powder",
-  "cheddar cheese powder",
-  "parmesan powder",
-  "salt",
-  "citric acid"
- ],
- "desc": "Mix-your-own cheese powder that aims for the 90s boxed mac flavor. Recipe by u/MasterMahanJr on r/macandcheese."
-},
-{
- "url": "posts/recipes/thick-chocolate-chip-cookies.html",
- "kitchenTest": true,
- "title": "Thick Chocolate Chip Cookies",
- "category": "Desserts",
- "tags": [
-  "cookies",
-  "chocolate chip",
-  "baking",
-  "dessert"
- ],
- "ingredients": [
-  "butter",
-  "light brown sugar",
-  "caster sugar",
-  "eggs",
-  "self-raising flour",
-  "vanilla",
-  "dark chocolate",
-  "sea salt"
- ],
- "desc": "Big, thick bakery-style cookies with dark chocolate chunks and flaky salt. Recipe by Bob Dickinson."
-},
-{
- "url": "posts/recipes/high-protein-tuna-salad.html",
- "kitchenTest": true,
- "title": "High-Protein Tuna Salad",
- "category": "Mains",
- "tags": [
-  "tuna salad",
-  "high protein",
-  "low calorie",
-  "greek yogurt",
-  "no cook"
- ],
- "ingredients": [
-  "tuna",
-  "cucumber",
-  "red onion",
-  "green onion",
-  "dill",
-  "greek yogurt",
-  "light mayo",
-  "mustard",
-  "lime"
- ],
- "desc": "Tuna, cucumber and red onion in a light Greek yogurt dressing. Adapted from a Reddit post on r/LowCalorieCooking."
-},
-{
- "url": "posts/recipes/honey-mustard-chicken.html",
- "kitchenTest": true,
- "title": "Honey Mustard Chicken",
- "category": "Mains",
- "tags": [
-  "chicken",
-  "honey mustard",
-  "chicken thighs",
-  "sheet pan",
-  "easy dinner"
- ],
- "ingredients": [
-  "chicken thighs",
-  "honey",
-  "mustard",
-  "garlic",
-  "onion powder",
-  "vinegar",
-  "oil"
- ],
- "desc": "Boneless chicken thighs roasted hot in a garlicky honey mustard glaze. Recipe by Bob Morano."
-},
-{
- "url": "posts/recipes/english-muffins.html",
- "kitchenTest": true,
- "title": "English Muffins",
- "category": "Baking",
- "tags": [
-  "english muffins",
-  "bread",
-  "breakfast",
-  "skillet",
-  "yeast"
- ],
- "ingredients": [
-  "bread flour",
-  "caster sugar",
-  "dried yeast",
-  "salt",
-  "whole milk",
-  "semolina"
- ],
- "desc": "Soft, chewy skillet English muffins dusted with semolina. Recipe by Bob Dickinson."
-},
-{
- "url": "posts/recipes/smoked-hamburger-helper.html",
- "kitchenTest": true,
- "title": "Smoked Hamburger Helper",
- "category": "Mains",
- "tags": [
-  "smoked",
-  "pellet grill",
-  "pasta",
-  "ground beef",
-  "comfort food"
- ],
- "ingredients": [
-  "ground beef",
-  "tomato paste",
-  "cream of mushroom soup",
-  "frozen onion",
-  "heavy cream",
-  "Velveeta",
-  "garlic",
-  "Italian seasoning",
-  "smoked paprika",
-  "shell pasta"
- ],
- "desc": "Browned beef and Velveeta smoked low and slow, then folded into shell pasta. Idea by KING-D0RK."
-},
-{
- "url": "posts/recipes/coconut-red-lentil-dal.html",
- "title": "Coconut Red Lentil Dal",
- "category": "Mains",
- "tags": [
-  "vegan",
-  "dairy free",
-  "lentils",
-  "dal",
-  "curry",
-  "gluten free"
- ],
- "ingredients": [
-  "red lentils",
-  "coconut milk",
-  "chopped tomatoes",
-  "onions",
-  "garlic",
-  "ginger",
-  "cumin seeds",
-  "turmeric",
-  "chili powder",
-  "lime",
-  "cilantro",
-  "rice"
- ],
- "desc": "Creamy one-pot red lentils with coconut milk, tomatoes, cumin and lime. Recipe by The Plant Slant."
-},
-{
- "url": "posts/recipes/vegan-naan.html",
- "title": "Vegan Naan",
- "category": "Baking",
- "tags": [
-  "vegan",
-  "dairy free",
-  "bread",
-  "flatbread",
-  "naan"
- ],
- "ingredients": [
-  "flour",
-  "instant yeast",
-  "salt",
-  "oat milk",
-  "maple syrup",
-  "vegan butter"
- ],
- "desc": "Soft, chewy no-knead skillet flatbread with no dairy or eggs. Recipe by Andrew Bernard at Make It Dairy Free."
-},
+ {
+  "url": "posts/recipes/southern-deviled-eggs.html",
+  "title": "Southern Deviled Eggs",
+  "category": "Sides",
+  "tags": [
+   "deviled eggs",
+   "southern",
+   "eggs",
+   "smoked",
+   "pellet grill",
+   "appetizer",
+   "barbecue",
+   "vegetarian"
+  ],
+  "ingredients": [
+   "eggs",
+   "mayo",
+   "sweet pickle relish",
+   "yellow mustard",
+   "apple cider vinegar",
+   "salt",
+   "black pepper",
+   "pickled jalapeños",
+   "chives",
+   "paprika"
+  ],
+  "desc": "This is one of the recipes I like, and it came out great. Classic Southern deviled eggs with a smoker option. Recipe by Malcom Reed at HowToBBQRight.",
+  "min": 45,
+  "by": "Malcom Reed at HowToBBQRight",
+  "blurb": "Classic Southern deviled eggs with a smoker option.",
+  "published": "2026-11-27",
+  "liked": true
+ },
+ {
+  "url": "posts/recipes/slow-cooker-mac-and-cheese.html",
+  "title": "Slow Cooker Mac and Cheese",
+  "category": "Sides",
+  "tags": [
+   "mac and cheese",
+   "slow cooker",
+   "pasta",
+   "comfort food",
+   "side",
+   "cheddar",
+   "Velveeta",
+   "vegetarian"
+  ],
+  "ingredients": [
+   "elbow macaroni",
+   "olive oil",
+   "butter",
+   "evaporated milk",
+   "milk",
+   "kosher salt",
+   "mustard powder",
+   "smoked paprika",
+   "black pepper",
+   "cheddar",
+   "Velveeta"
+  ],
+  "desc": "Creamy slow cooker mac and cheese with cheddar and Velveeta. A Sam's Table original.",
+  "min": 135,
+  "by": "A Sam's Table original",
+  "blurb": "Creamy slow cooker mac and cheese with cheddar and Velveeta.",
+  "published": "2026-11-27"
+ },
+ {
+  "url": "posts/recipes/yellow-curry-seared-chicken.html",
+  "title": "Yellow Chicken Curry",
+  "category": "Mains",
+  "tags": [
+   "yellow curry",
+   "chicken",
+   "Thai",
+   "coconut milk",
+   "bone-in",
+   "thighs",
+   "drumsticks",
+   "oven"
+  ],
+  "ingredients": [
+   "chicken",
+   "onion",
+   "potatoes",
+   "carrot",
+   "yellow curry paste",
+   "ginger",
+   "garlic",
+   "coconut milk",
+   "cornstarch",
+   "fish sauce",
+   "lime",
+   "brown sugar",
+   "rice",
+   "cilantro"
+  ],
+  "desc": "Yellow curry with seared bone-in chicken thighs and drumsticks, finished in the oven. Adapted from Tastes Better From Scratch.",
+  "min": 70,
+  "by": "Adapted from Tastes Better From Scratch",
+  "blurb": "Yellow curry with seared bone-in chicken thighs and drumsticks, finished in the oven.",
+  "published": "2026-11-22"
+ },
+ {
+  "url": "posts/recipes/pumpkin-bread.html",
+  "title": "Pumpkin Bread",
+  "category": "Baking",
+  "tags": [
+   "pumpkin bread",
+   "chocolate chips",
+   "baking",
+   "quick bread",
+   "pumpkin"
+  ],
+  "ingredients": [
+   "pumpkin",
+   "butter",
+   "oil",
+   "sugar",
+   "brown sugar",
+   "eggs",
+   "vanilla",
+   "flour",
+   "baking soda",
+   "baking powder",
+   "cinnamon",
+   "nutmeg",
+   "ginger",
+   "cloves",
+   "chocolate chips"
+  ],
+  "desc": "Moist pumpkin bread with chocolate chips, baked in two loaves. Adapted from Natasha Kravchuk of Natasha’s Kitchen banana bread.",
+  "min": 80,
+  "by": "Adapted from Natasha's Kitchen",
+  "blurb": "Moist pumpkin bread with chocolate chips, baked in two loaves.",
+  "published": "2026-11-14"
+ },
+ {
+  "url": "posts/recipes/chicken-alla-cacciatore.html",
+  "title": "Chicken alla Cacciatore",
+  "category": "Mains",
+  "tags": [
+   "chicken",
+   "cacciatore",
+   "italian",
+   "braise",
+   "tomato",
+   "hunter-style"
+  ],
+  "ingredients": [
+   "chicken",
+   "flour",
+   "onion",
+   "green bell pepper",
+   "celery",
+   "carrot",
+   "garlic",
+   "white wine",
+   "tomatoes",
+   "tomato paste",
+   "basil",
+   "bay leaf"
+  ],
+  "desc": "Bone-in chicken legs and thighs braised in a tomato, pepper, and wine sauce. Adapted from a CSN culinary class recipe.",
+  "min": 75,
+  "by": "Adapted from a CSN culinary class recipe",
+  "blurb": "Bone-in chicken legs and thighs braised in a tomato, pepper, and wine sauce.",
+  "published": "2026-11-14"
+ },
+ {
+  "url": "posts/recipes/potato-buns.html",
+  "title": "Potato Buns",
+  "category": "Baking",
+  "tags": [
+   "potato buns",
+   "smashburger",
+   "bread",
+   "baking",
+   "burger buns"
+  ],
+  "ingredients": [
+   "potato flakes",
+   "bread flour",
+   "yeast",
+   "sugar",
+   "salt",
+   "eggs",
+   "butter"
+  ],
+  "desc": "Soft potato buns made for smash or regular burgers. Recipe by ALF’s Kitchen on YouTube.",
+  "min": 175,
+  "by": "ALF’s Kitchen on YouTube",
+  "blurb": "Soft potato buns made for smash or regular burgers.",
+  "published": "2026-11-09"
+ },
+ {
+  "url": "posts/recipes/bbq-chicken-drumsticks.html",
+  "title": "BBQ Chicken Drumsticks",
+  "img": "images/bbq-chicken-drumsticks-v2.webp",
+  "category": "Mains",
+  "tags": [
+   "bbq",
+   "chicken",
+   "drumsticks",
+   "pellet grill",
+   "brine"
+  ],
+  "ingredients": [
+   "chicken drumsticks",
+   "brine",
+   "bbq sauce"
+  ],
+  "desc": "Juicy BBQ chicken drumsticks, brined then smoked or oven-roasted and sauced.",
+  "min": 1500,
+  "by": "A Sam's Table original",
+  "blurb": "Juicy BBQ chicken drumsticks, brined then smoked or oven-roasted and sauced.",
+  "published": "2026-11-09"
+ },
+ {
+  "url": "posts/recipes/chocolate-chip-banana-bread.html",
+  "title": "Chocolate Chip Banana Bread",
+  "img": "images/banana-bread-chocolate-chip-v1.webp",
+  "category": "Baking",
+  "tags": [
+   "banana bread",
+   "chocolate chips",
+   "baking",
+   "no nuts"
+  ],
+  "ingredients": [
+   "bananas",
+   "butter",
+   "sugar",
+   "eggs",
+   "flour",
+   "baking soda",
+   "salt",
+   "vanilla",
+   "raisins",
+   "mini chocolate chips"
+  ],
+  "desc": "Moist banana bread with mini chocolate chips, adapted from Natasha Kravchuk of Natasha’s Kitchen.",
+  "min": 70,
+  "by": "Adapted from Natasha's Kitchen",
+  "blurb": "Moist banana bread with mini chocolate chips.",
+  "published": "2026-11-08"
+ },
+ {
+  "url": "posts/recipes/smoked-whole-bbq-chicken.html",
+  "title": "Smoked Whole BBQ Chicken",
+  "img": "images/smoked-whole-chicken-board-v2.webp",
+  "category": "Mains",
+  "tags": [
+   "smoked chicken",
+   "bbq",
+   "pellet grill",
+   "whole chicken",
+   "spatchcock"
+  ],
+  "ingredients": [
+   "whole chicken",
+   "brine",
+   "bbq seasoning",
+   "bbq sauce"
+  ],
+  "desc": "Brined, spatchcocked whole chicken smoked at 325°F and glazed with BBQ sauce.",
+  "min": 150,
+  "by": "A Sam's Table original",
+  "blurb": "Brined, spatchcocked whole chicken smoked at 325°F and glazed with BBQ sauce.",
+  "published": "2026-11-06"
+ },
+ {
+  "url": "posts/recipes/chicken-or-turkey-brine.html",
+  "title": "Chicken or Turkey Brine",
+  "category": "Sauces",
+  "tags": [
+   "brine",
+   "chicken",
+   "turkey",
+   "smoking",
+   "make ahead"
+  ],
+  "ingredients": [
+   "kosher salt",
+   "sugar",
+   "granulated garlic",
+   "black pepper",
+   "onion powder",
+   "paprika",
+   "thyme",
+   "sage",
+   "celery seed"
+  ],
+  "desc": "My make-ahead brine mix for juicy smoked or roasted chicken and turkey.",
+  "min": 150,
+  "by": "A Sam's Table original",
+  "blurb": "My make-ahead brine mix for juicy smoked or roasted chicken and turkey.",
+  "published": "2026-11-06"
+ },
+ {
+  "url": "posts/recipes/homemade-90s-kraft-powder.html",
+  "title": "Homemade 90s Kraft Powder",
+  "category": "Sauces",
+  "tags": [
+   "kraft",
+   "mac and cheese",
+   "cheese powder",
+   "copycat",
+   "pantry"
+  ],
+  "ingredients": [
+   "skim milk powder",
+   "cheddar cheese powder",
+   "parmesan powder",
+   "salt",
+   "citric acid"
+  ],
+  "desc": "Mix-your-own cheese powder that aims for the 90s boxed mac flavor. Recipe by u/MasterMahanJr on r/macandcheese.",
+  "min": 5,
+  "by": "u/MasterMahanJr on r/macandcheese",
+  "blurb": "Mix-your-own cheese powder that aims for the 90s boxed mac flavor.",
+  "published": "2026-11-05"
+ },
+ {
+  "url": "posts/recipes/thick-chocolate-chip-cookies.html",
+  "kitchenTest": true,
+  "title": "Thick Chocolate Chip Cookies",
+  "category": "Desserts",
+  "tags": [
+   "cookies",
+   "chocolate chip",
+   "baking",
+   "dessert"
+  ],
+  "ingredients": [
+   "butter",
+   "light brown sugar",
+   "caster sugar",
+   "eggs",
+   "self-raising flour",
+   "vanilla",
+   "dark chocolate",
+   "sea salt"
+  ],
+  "desc": "Big, thick bakery-style cookies with dark chocolate chunks and flaky salt. Recipe by Bob Dickinson.",
+  "min": 155,
+  "by": "Bob Dickinson",
+  "blurb": "Big, thick bakery-style cookies with dark chocolate chunks and flaky salt.",
+  "published": "2026-11-03"
+ },
+ {
+  "url": "posts/recipes/high-protein-tuna-salad.html",
+  "kitchenTest": true,
+  "title": "High-Protein Tuna Salad",
+  "category": "Mains",
+  "tags": [
+   "tuna salad",
+   "high protein",
+   "low calorie",
+   "greek yogurt",
+   "no cook"
+  ],
+  "ingredients": [
+   "tuna",
+   "cucumber",
+   "red onion",
+   "green onion",
+   "dill",
+   "greek yogurt",
+   "light mayo",
+   "mustard",
+   "lime"
+  ],
+  "desc": "Tuna, cucumber and red onion in a light Greek yogurt dressing. Adapted from a Reddit post on r/LowCalorieCooking.",
+  "min": 25,
+  "by": "Adapted from a Reddit post on r/LowCalorieCooking",
+  "blurb": "Tuna, cucumber and red onion in a light Greek yogurt dressing.",
+  "published": "2026-11-03"
+ },
+ {
+  "url": "posts/recipes/honey-mustard-chicken.html",
+  "kitchenTest": true,
+  "title": "Honey Mustard Chicken",
+  "category": "Mains",
+  "tags": [
+   "chicken",
+   "honey mustard",
+   "chicken thighs",
+   "sheet pan",
+   "easy dinner"
+  ],
+  "ingredients": [
+   "chicken thighs",
+   "honey",
+   "mustard",
+   "garlic",
+   "onion powder",
+   "vinegar",
+   "oil"
+  ],
+  "desc": "Boneless chicken thighs roasted hot in a garlicky honey mustard glaze. Recipe by Bob Morano.",
+  "min": 40,
+  "by": "Bob Morano",
+  "blurb": "Boneless chicken thighs roasted hot in a garlicky honey mustard glaze.",
+  "published": "2026-11-03"
+ },
+ {
+  "url": "posts/recipes/english-muffins.html",
+  "kitchenTest": true,
+  "title": "English Muffins",
+  "category": "Baking",
+  "tags": [
+   "english muffins",
+   "bread",
+   "breakfast",
+   "skillet",
+   "yeast"
+  ],
+  "ingredients": [
+   "bread flour",
+   "caster sugar",
+   "dried yeast",
+   "salt",
+   "whole milk",
+   "semolina"
+  ],
+  "desc": "Soft, chewy skillet English muffins dusted with semolina. Recipe by Bob Dickinson.",
+  "min": 115,
+  "by": "Bob Dickinson",
+  "blurb": "Soft, chewy skillet English muffins dusted with semolina.",
+  "published": "2026-11-03"
+ },
+ {
+  "url": "posts/recipes/smoked-hamburger-helper.html",
+  "kitchenTest": true,
+  "title": "Smoked Hamburger Helper",
+  "category": "Mains",
+  "tags": [
+   "smoked",
+   "pellet grill",
+   "pasta",
+   "ground beef",
+   "comfort food"
+  ],
+  "ingredients": [
+   "ground beef",
+   "tomato paste",
+   "cream of mushroom soup",
+   "frozen onion",
+   "heavy cream",
+   "Velveeta",
+   "garlic",
+   "Italian seasoning",
+   "smoked paprika",
+   "shell pasta"
+  ],
+  "desc": "Browned beef and Velveeta smoked low and slow, then folded into shell pasta. Idea by KING-D0RK.",
+  "min": 150,
+  "by": "KING-D0RK",
+  "blurb": "Browned beef and Velveeta smoked low and slow, then folded into shell pasta.",
+  "published": "2026-11-03"
+ },
+ {
+  "url": "posts/recipes/coconut-red-lentil-dal.html",
+  "title": "Coconut Red Lentil Dal",
+  "category": "Mains",
+  "tags": [
+   "vegan",
+   "dairy free",
+   "lentils",
+   "dal",
+   "curry",
+   "gluten free"
+  ],
+  "ingredients": [
+   "red lentils",
+   "coconut milk",
+   "chopped tomatoes",
+   "onions",
+   "garlic",
+   "ginger",
+   "cumin seeds",
+   "turmeric",
+   "chili powder",
+   "lime",
+   "cilantro",
+   "rice"
+  ],
+  "desc": "Creamy one-pot red lentils with coconut milk, tomatoes, cumin and lime. Recipe by The Plant Slant.",
+  "min": 50,
+  "by": "The Plant Slant",
+  "blurb": "Creamy one-pot red lentils with coconut milk, tomatoes, cumin and lime.",
+  "published": "2026-10-31"
+ },
+ {
+  "url": "posts/recipes/vegan-naan.html",
+  "title": "Vegan Naan",
+  "category": "Baking",
+  "tags": [
+   "vegan",
+   "dairy free",
+   "bread",
+   "flatbread",
+   "naan"
+  ],
+  "ingredients": [
+   "flour",
+   "instant yeast",
+   "salt",
+   "oat milk",
+   "maple syrup",
+   "vegan butter"
+  ],
+  "desc": "Soft, chewy no-knead skillet flatbread with no dairy or eggs. Recipe by Andrew Bernard at Make It Dairy Free.",
+  "min": 85,
+  "by": "Andrew Bernard at Make It Dairy Free",
+  "blurb": "Soft, chewy no-knead skillet flatbread with no dairy or eggs.",
+  "published": "2026-10-31"
+ },
  {
   "url": "posts/recipes/dairy-free-southern-fried-chicken-tenders.html",
   "title": "Dairy-Free Chicken Tenders",
@@ -472,7 +546,11 @@ const RECIPES=[
    "cayenne"
   ],
   "desc": "Southern-style fried chicken tenders with an almond milk buttermilk brine and a thick, craggy, ultra-crispy crust.",
-  "img": "images/r-dairy-free-chicken-tenders-v2.webp"
+  "img": "images/r-dairy-free-chicken-tenders-v2.webp",
+  "min": 220,
+  "by": "A Sam's Table original",
+  "blurb": "Southern-style fried chicken tenders with an almond milk buttermilk brine.",
+  "published": "2026-10-31"
  },
  {
   "url": "posts/recipes/buttermilk-fried-chicken-tenders.html",
@@ -501,7 +579,11 @@ const RECIPES=[
    "baking powder",
    "eggs"
   ],
-  "desc": "Extra-crispy chicken tenders soaked in a buttermilk pickle-juice marinade and double-dredged. Adapted from Billy Parisi."
+  "desc": "Extra-crispy chicken tenders soaked in a buttermilk pickle-juice marinade and double-dredged. Adapted from Billy Parisi.",
+  "min": 156,
+  "by": "Adapted from Billy Parisi",
+  "blurb": "Extra-crispy chicken tenders soaked in a buttermilk pickle-juice marinade.",
+  "published": "2026-10-30"
  },
  {
   "url": "posts/recipes/italian-meatball-soup.html",
@@ -530,7 +612,11 @@ const RECIPES=[
    "Parmesan",
    "heavy cream"
   ],
-  "desc": "Mini meatballs and small pasta in a marinara broth with spinach and Parmesan, in about 30 minutes. Recipe by Carly's Cookbook on Chefadora."
+  "desc": "Mini meatballs and small pasta in a marinara broth with spinach and Parmesan, in about 30 minutes. Recipe by Carly's Cookbook on Chefadora.",
+  "min": 30,
+  "by": "Carly's Cookbook on Chefadora",
+  "blurb": "Mini meatballs and small pasta in a marinara broth with spinach and Parmesan.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/grandmas-sweet-party-meatballs.html",
@@ -557,7 +643,11 @@ const RECIPES=[
    "grape jelly",
    "onions"
   ],
-  "desc": "Party appetizer meatballs in a sweet grape jelly and chili sauce. A family recipe from my grandma."
+  "desc": "Party appetizer meatballs in a sweet grape jelly and chili sauce. A family recipe from my grandma.",
+  "min": 120,
+  "by": "A family recipe from my grandma",
+  "blurb": "Party appetizer meatballs in a sweet grape jelly and chili sauce.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/fried-yardbird-chicken-shake.html",
@@ -591,7 +681,11 @@ const RECIPES=[
    "celery salt",
    "kosher salt"
   ],
-  "desc": "Brined, buttermilk-marinated fried chicken with a berbere spice blend. Recipe by Marcus Samuelsson from The Red Rooster Cookbook."
+  "desc": "Brined, buttermilk-marinated fried chicken with a berbere spice blend. Recipe by Marcus Samuelsson from The Red Rooster Cookbook.",
+  "min": 630,
+  "by": "Marcus Samuelsson, The Red Rooster Cookbook",
+  "blurb": "Brined, buttermilk-marinated fried chicken with a berbere spice blend.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/vegan-lentil-meatballs-swedish-sauce.html",
@@ -622,7 +716,11 @@ const RECIPES=[
    "allspice",
    "nutmeg"
   ],
-  "desc": "Lentil meatballs in a creamy Swedish-style gravy, all in one skillet. Recipe by Andrew Bernard at Make It Dairy Free."
+  "desc": "Lentil meatballs in a creamy Swedish-style gravy, all in one skillet. Recipe by Andrew Bernard at Make It Dairy Free.",
+  "min": 30,
+  "by": "Andrew Bernard at Make It Dairy Free",
+  "blurb": "Lentil meatballs in a creamy Swedish-style gravy, all in one skillet.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/adobo-chicken-tacos.html",
@@ -649,7 +747,11 @@ const RECIPES=[
    "cotija",
    "pickled red onions"
   ],
-  "desc": "Charcoal-grilled chicken thighs in an ancho-chipotle adobo marinade. Recipe by Meat Church."
+  "desc": "Charcoal-grilled chicken thighs in an ancho-chipotle adobo marinade. Recipe by Meat Church.",
+  "min": 755,
+  "by": "Meat Church",
+  "blurb": "Charcoal-grilled chicken thighs in an ancho-chipotle adobo marinade.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/quick-dumpling-laksa.html",
@@ -675,7 +777,11 @@ const RECIPES=[
    "lime",
    "cilantro"
   ],
-  "desc": "Frozen dumplings in a coconut red curry broth with bok choy, in about 20 minutes. Recipe by Nicole at Simple Home Edit."
+  "desc": "Frozen dumplings in a coconut red curry broth with bok choy, in about 20 minutes. Recipe by Nicole at Simple Home Edit.",
+  "min": 20,
+  "by": "Nicole at Simple Home Edit",
+  "blurb": "Frozen dumplings in a coconut red curry broth with bok choy, in about 20 minutes.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/one-pan-dumpling-dinner.html",
@@ -701,7 +807,11 @@ const RECIPES=[
    "green onion",
    "chili crunch"
   ],
-  "desc": "Frozen dumplings baked over bok choy in a coconut red curry sauce. Recipe by Nicole McLaughlin at Allrecipes."
+  "desc": "Frozen dumplings baked over bok choy in a coconut red curry sauce. Recipe by Nicole McLaughlin at Allrecipes.",
+  "min": 35,
+  "by": "Nicole McLaughlin at Allrecipes",
+  "blurb": "Frozen dumplings baked over bok choy in a coconut red curry sauce.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/all-butter-pie-crust.html",
@@ -723,7 +833,11 @@ const RECIPES=[
    "unsalted butter",
    "ice water"
   ],
-  "desc": "Flaky, buttery pie dough with 5 ingredients. Makes 2 crusts. Recipe by Sally McKenney at Sally's Baking."
+  "desc": "Flaky, buttery pie dough with 5 ingredients. Makes 2 crusts. Recipe by Sally McKenney at Sally's Baking.",
+  "min": 140,
+  "by": "Sally McKenney at Sally's Baking",
+  "blurb": "Flaky, buttery pie dough with 5 ingredients.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/bevs-chocolate-pie.html",
@@ -747,7 +861,11 @@ const RECIPES=[
    "butter",
    "pie crust"
   ],
-  "desc": "Old-fashioned baked chocolate pie with a golden meringue. Recipe by Diana Barnes at Allrecipes."
+  "desc": "Old-fashioned baked chocolate pie with a golden meringue. Recipe by Diana Barnes at Allrecipes.",
+  "min": 80,
+  "by": "Diana Barnes at Allrecipes",
+  "blurb": "Old-fashioned baked chocolate pie with a golden meringue.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/copycat-style-waffles.html",
@@ -773,7 +891,11 @@ const RECIPES=[
    "milk",
    "buttermilk"
   ],
-  "desc": "Fluffy, crispy diner-style waffles with buttermilk. Recipe by Brendan Cunningham at I'm Hungry For That."
+  "desc": "Fluffy, crispy diner-style waffles with buttermilk. Recipe by Brendan Cunningham at I'm Hungry For That.",
+  "min": 20,
+  "by": "Brendan Cunningham at I'm Hungry For That",
+  "blurb": "Fluffy, crispy diner-style waffles with buttermilk.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/homemade-salsa.html",
@@ -799,7 +921,11 @@ const RECIPES=[
    "lime",
    "cumin"
   ],
-  "desc": "Fresh tomato salsa made in the blender, chunky or smooth. Recipe by Monique Volz at Ambitious Kitchen."
+  "desc": "Fresh tomato salsa made in the blender, chunky or smooth. Recipe by Monique Volz at Ambitious Kitchen.",
+  "min": 75,
+  "by": "Monique Volz at Ambitious Kitchen",
+  "blurb": "Fresh tomato salsa made in the blender, chunky or smooth.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/candied-almonds.html",
@@ -824,7 +950,11 @@ const RECIPES=[
    "vanilla",
    "nutmeg"
   ],
-  "desc": "Crunchy cinnamon-sugar almonds in the air fryer or oven. Recipe by Lisa MarcAurele at Little Bit Recipes."
+  "desc": "Crunchy cinnamon-sugar almonds in the air fryer or oven. Recipe by Lisa MarcAurele at Little Bit Recipes.",
+  "min": 11,
+  "by": "Lisa MarcAurele at Little Bit Recipes",
+  "blurb": "Crunchy cinnamon-sugar almonds in the air fryer or oven.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/bacon-jam.html",
@@ -848,7 +978,11 @@ const RECIPES=[
    "thyme",
    "black pepper"
   ],
-  "desc": "Sweet, smoky bacon and caramelized onion spread. Recipe by Kari at Southern Bytes."
+  "desc": "Sweet, smoky bacon and caramelized onion spread. Recipe by Kari at Southern Bytes.",
+  "min": 95,
+  "by": "Kari at Southern Bytes",
+  "blurb": "Sweet, smoky bacon and caramelized onion spread.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/instant-pot-tuscan-chicken.html",
@@ -873,7 +1007,11 @@ const RECIPES=[
    "parmesan",
    "spinach"
   ],
-  "desc": "Chicken in a garlic parmesan cream sauce with sun-dried tomatoes and spinach. Recipe by Diana at Little Sunny Kitchen."
+  "desc": "Chicken in a garlic parmesan cream sauce with sun-dried tomatoes and spinach. Recipe by Diana at Little Sunny Kitchen.",
+  "min": 25,
+  "by": "Diana at Little Sunny Kitchen",
+  "blurb": "Chicken in a garlic parmesan cream sauce with sun-dried tomatoes and spinach.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/bread-machine-thin-crust-pizza-dough.html",
@@ -895,7 +1033,11 @@ const RECIPES=[
    "olive oil",
    "water"
   ],
-  "desc": "Thin, crisp pizza crust made on the dough setting. Recipe by Healthy Boy at Allrecipes."
+  "desc": "Thin, crisp pizza crust made on the dough setting. Recipe by Healthy Boy at Allrecipes.",
+  "min": 75,
+  "by": "Healthy Boy at Allrecipes",
+  "blurb": "Thin, crisp pizza crust made on the dough setting.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/parmesan-zucchini-fritters.html",
@@ -921,7 +1063,11 @@ const RECIPES=[
    "sour cream",
    "Greek yogurt"
   ],
-  "desc": "Pan-fried zucchini and carrot fritters with parmesan. Recipe by Christina Cherrier at Eatwell101."
+  "desc": "Pan-fried zucchini and carrot fritters with parmesan. Recipe by Christina Cherrier at Eatwell101.",
+  "min": 25,
+  "by": "Christina Cherrier at Eatwell101",
+  "blurb": "Pan-fried zucchini and carrot fritters with parmesan.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/tzatziki-potato-salad.html",
@@ -948,7 +1094,11 @@ const RECIPES=[
    "dill",
    "mint"
   ],
-  "desc": "Potatoes in a garlicky cucumber yogurt dressing with dill and mint. Recipe by Hetty Lui McKinnon at NYT Cooking."
+  "desc": "Potatoes in a garlicky cucumber yogurt dressing with dill and mint. Recipe by Hetty Lui McKinnon at NYT Cooking.",
+  "min": 30,
+  "by": "Hetty Lui McKinnon at NYT Cooking",
+  "blurb": "Potatoes in a garlicky cucumber yogurt dressing with dill and mint.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/portokalopita-greek-orange-cake.html",
@@ -975,7 +1125,11 @@ const RECIPES=[
    "vanilla",
    "cinnamon"
   ],
-  "desc": "Syrupy Greek orange cake made with torn phyllo and yogurt. Recipe by Eli K. Giannopoulos at My Greek Dish."
+  "desc": "Syrupy Greek orange cake made with torn phyllo and yogurt. Recipe by Eli K. Giannopoulos at My Greek Dish.",
+  "min": 70,
+  "by": "Eli K",
+  "blurb": "Syrupy Greek orange cake made with torn phyllo and yogurt.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/filipino-spaghetti.html",
@@ -1001,7 +1155,11 @@ const RECIPES=[
    "garlic",
    "cheese"
   ],
-  "desc": "Sweet banana ketchup sauce with ground pork and hot dogs over spaghetti. Recipe by MG Sanchez at Hungry Huy."
+  "desc": "Sweet banana ketchup sauce with ground pork and hot dogs over spaghetti. Recipe by MG Sanchez at Hungry Huy.",
+  "min": 35,
+  "by": "MG Sanchez at Hungry Huy",
+  "blurb": "Sweet banana ketchup sauce with ground pork and hot dogs over spaghetti.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/cheesecake-factory-style-miso-salmon.html",
@@ -1028,7 +1186,11 @@ const RECIPES=[
    "butter",
    "chives"
   ],
-  "desc": "Sweet miso-glazed salmon with snow peas and sake butter. One of my favorites to make. Recipe by Brendan Cunningham at I'm Hungry For That."
+  "desc": "Sweet miso-glazed salmon with snow peas and sake butter. One of my favorites to make. Recipe by Brendan Cunningham at I'm Hungry For That.",
+  "min": 45,
+  "by": "Brendan Cunningham at I'm Hungry For That",
+  "blurb": "Sweet miso-glazed salmon with snow peas and sake butter.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/easy-cheesy-crispy-vegan-black-bean-tacos.html",
@@ -1053,7 +1215,11 @@ const RECIPES=[
    "vegan butter",
    "oil"
   ],
-  "desc": "Crispy pan-fried tacos with a black bean and salsa filling and melty vegan cheese. Recipe by Andrew Bernard at Make It Dairy Free."
+  "desc": "Crispy pan-fried tacos with a black bean and salsa filling and melty vegan cheese. Recipe by Andrew Bernard at Make It Dairy Free.",
+  "min": 20,
+  "by": "Andrew Bernard at Make It Dairy Free",
+  "blurb": "Crispy pan-fried tacos with a black bean and salsa filling and melty vegan cheese.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/pai-huang-gua-chinese-cucumber-salad.html",
@@ -1081,7 +1247,11 @@ const RECIPES=[
    "cilantro",
    "chili crisp"
   ],
-  "desc": "Smashed cucumbers in a garlicky soy and vinegar dressing. Recipe by Kevin at Silk Road Recipes."
+  "desc": "Smashed cucumbers in a garlicky soy and vinegar dressing. Recipe by Kevin at Silk Road Recipes.",
+  "min": 30,
+  "by": "Kevin at Silk Road Recipes",
+  "blurb": "Smashed cucumbers in a garlicky soy and vinegar dressing.",
+  "published": "2026-10-19"
  },
  {
   "url": "posts/recipes/vegan-tofu-egg-salad.html",
@@ -1111,7 +1281,11 @@ const RECIPES=[
    "lemon",
    "nutritional yeast"
   ],
-  "desc": "Creamy, high-protein tofu salad for sandwiches. Recipe by Sarah Sullivan at Sarah's Vegan Kitchen."
+  "desc": "Creamy, high-protein tofu salad for sandwiches. Recipe by Sarah Sullivan at Sarah's Vegan Kitchen.",
+  "min": 40,
+  "by": "Sarah Sullivan at Sarah's Vegan Kitchen",
+  "blurb": "Creamy, high-protein tofu salad for sandwiches.",
+  "published": "2026-10-18"
  },
  {
   "url": "posts/recipes/vegan-mayonnaise.html",
@@ -1136,7 +1310,11 @@ const RECIPES=[
    "salt",
    "aquafaba"
   ],
-  "desc": "Thick, creamy egg-free mayo made with soy milk. Recipe by Joanne Gallagher at Inspired Taste."
+  "desc": "Thick, creamy egg-free mayo made with soy milk. Recipe by Joanne Gallagher at Inspired Taste.",
+  "min": 10,
+  "by": "Joanne Gallagher at Inspired Taste",
+  "blurb": "Thick, creamy egg-free mayo made with soy milk.",
+  "published": "2026-10-18"
  },
  {
   "url": "posts/recipes/bourbon-chicken.html",
@@ -1165,7 +1343,11 @@ const RECIPES=[
    "broccoli"
   ],
   "desc": "Chicken thighs simmered in a sticky bourbon sauce. Adapted from a recipe shared on Reddit.",
-  "img": "images/r-bourbon-chicken.webp"
+  "img": "images/r-bourbon-chicken.webp",
+  "min": 55,
+  "by": "Adapted from a Reddit recipe",
+  "blurb": "Chicken thighs simmered in a sticky bourbon sauce.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/vegan-lentil-burgers.html",
@@ -1189,7 +1371,11 @@ const RECIPES=[
    "smoked paprika",
    "cumin"
   ],
-  "desc": "Hearty red lentil patties you can pan-fry or bake. Recipe by Andrew Bernard at Make It Dairy Free."
+  "desc": "Hearty red lentil patties you can pan-fry or bake. Recipe by Andrew Bernard at Make It Dairy Free.",
+  "min": 165,
+  "by": "Andrew Bernard at Make It Dairy Free",
+  "blurb": "Hearty red lentil patties you can pan-fry or bake.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/tzatziki-sauce.html",
@@ -1211,7 +1397,11 @@ const RECIPES=[
    "dill",
    "mint"
   ],
-  "desc": "Cool, garlicky cucumber yogurt sauce in 5 minutes. Recipe by Jeanine Donofrio at Love and Lemons."
+  "desc": "Cool, garlicky cucumber yogurt sauce in 5 minutes. Recipe by Jeanine Donofrio at Love and Lemons.",
+  "min": 5,
+  "by": "Jeanine Donofrio at Love and Lemons",
+  "blurb": "Cool, garlicky cucumber yogurt sauce in 5 minutes.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/tinis-mac-and-cheese.html",
@@ -1235,7 +1425,11 @@ const RECIPES=[
    "Dijon mustard",
    "smoked paprika"
   ],
-  "desc": "The viral, extra-cheesy baked mac and cheese. Recipe by Brendan Cunningham at I'm Hungry For That."
+  "desc": "The viral, extra-cheesy baked mac and cheese. Recipe by Brendan Cunningham at I'm Hungry For That.",
+  "min": 45,
+  "by": "Brendan Cunningham at I'm Hungry For That",
+  "blurb": "The viral, extra-cheesy baked mac and cheese.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/cilantro-lime-crema.html",
@@ -1257,7 +1451,11 @@ const RECIPES=[
    "cilantro",
    "onion powder"
   ],
-  "desc": "Creamy, zesty sauce for tacos, bowls, and more. Recipe by Jeanine Donofrio at Love and Lemons."
+  "desc": "Creamy, zesty sauce for tacos, bowls, and more. Recipe by Jeanine Donofrio at Love and Lemons.",
+  "min": 5,
+  "by": "Jeanine Donofrio at Love and Lemons",
+  "blurb": "Creamy, zesty sauce for tacos, bowls, and more.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/home-style-pork-carnitas.html",
@@ -1282,7 +1480,11 @@ const RECIPES=[
    "limes",
    "corn tortillas"
   ],
-  "desc": "Oven-braised, then roasted until golden. Great for tacos. Recipe by Rick Bayless at RickBayless.com."
+  "desc": "Oven-braised, then roasted until golden. Great for tacos. Recipe by Rick Bayless at RickBayless.com.",
+  "min": 150,
+  "by": "Rick Bayless at RickBayless.com",
+  "blurb": "Oven-braised, then roasted until golden.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/jiffy-cornbread.html",
@@ -1302,7 +1504,11 @@ const RECIPES=[
    "Jiffy corn muffin mix",
    "sugar"
   ],
-  "desc": "Extra-moist cornbread from a box mix. Recipe by Christin Mahrlig at Spicy Southern Kitchen."
+  "desc": "Extra-moist cornbread from a box mix. Recipe by Christin Mahrlig at Spicy Southern Kitchen.",
+  "min": 30,
+  "by": "Christin Mahrlig at Spicy Southern Kitchen",
+  "blurb": "Extra-moist cornbread from a box mix.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/bread-machine-zucchini-bread.html",
@@ -1325,7 +1531,11 @@ const RECIPES=[
    "walnuts",
    "chocolate chips"
   ],
-  "desc": "Zucchini bread made start to finish in a bread machine. Recipe by Bread Dad."
+  "desc": "Zucchini bread made start to finish in a bread machine. Recipe by Bread Dad.",
+  "min": 110,
+  "by": "Bread Dad",
+  "blurb": "Zucchini bread made start to finish in a bread machine.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/hawaiian-macaroni-salad.html",
@@ -1348,7 +1558,11 @@ const RECIPES=[
    "milk",
    "sugar"
   ],
-  "desc": "Creamy, no-frills island-style mac salad. Recipe by Erica Walker at Favorite Family Recipes."
+  "desc": "Creamy, no-frills island-style mac salad. Recipe by Erica Walker at Favorite Family Recipes.",
+  "min": 270,
+  "by": "Erica Walker at Favorite Family Recipes",
+  "blurb": "Creamy, no-frills island-style mac salad.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/strawberry-lemonade-cookies.html",
@@ -1372,7 +1586,11 @@ const RECIPES=[
    "food color"
   ],
   "desc": "Two-tone chewy cookies, half strawberry and half lemon. Recipe by Tornadough Alli.",
-  "img": "images/h-lemonade-cookies.webp"
+  "img": "images/h-lemonade-cookies.webp",
+  "min": 75,
+  "by": "Tornadough Alli",
+  "blurb": "Two-tone chewy cookies, half strawberry and half lemon.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/huli-huli-chicken.html",
@@ -1396,7 +1614,11 @@ const RECIPES=[
    "sesame seeds",
    "green onions"
   ],
-  "desc": "Sweet pineapple-soy grilled chicken thighs. Recipe by Joe Duff at I'm Hungry For That."
+  "desc": "Sweet pineapple-soy grilled chicken thighs. Recipe by Joe Duff at I'm Hungry For That.",
+  "min": 195,
+  "by": "Joe Duff at I'm Hungry For That",
+  "blurb": "Sweet pineapple-soy grilled chicken thighs.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/greek-chicken.html",
@@ -1423,7 +1645,11 @@ const RECIPES=[
    "Greek yogurt",
    "parsley"
   ],
-  "desc": "Lemony grilled chicken with a quick garlic yogurt sauce. Recipe by Sam the Cooking Guy at The Cooking Guy."
+  "desc": "Lemony grilled chicken with a quick garlic yogurt sauce. Recipe by Sam the Cooking Guy at The Cooking Guy.",
+  "min": 180,
+  "by": "Sam the Cooking Guy at The Cooking Guy",
+  "blurb": "Lemony grilled chicken with a quick garlic yogurt sauce.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/korean-potato-salad.html",
@@ -1445,7 +1671,11 @@ const RECIPES=[
    "rice syrup",
    "honey"
   ],
-  "desc": "Lightly sweet, chunky Korean-style potato salad. Recipe by Huy Vu at Hungry Huy."
+  "desc": "Lightly sweet, chunky Korean-style potato salad. Recipe by Huy Vu at Hungry Huy.",
+  "min": 50,
+  "by": "Huy Vu at Hungry Huy",
+  "blurb": "Lightly sweet, chunky Korean-style potato salad.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/childhood-honey-mustard.html",
@@ -1466,7 +1696,11 @@ const RECIPES=[
    "brown sugar",
    "lemon juice"
   ],
-  "desc": "Sweet, tangy restaurant-style honey mustard. A Sam's Table original."
+  "desc": "Sweet, tangy restaurant-style honey mustard. A Sam's Table original.",
+  "min": 5,
+  "by": "A Sam's Table original",
+  "blurb": "Sweet, tangy restaurant-style honey mustard.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/remoulade-sauce.html",
@@ -1491,7 +1725,11 @@ const RECIPES=[
    "Worcestershire",
    "garlic powder"
   ],
-  "desc": "Tangy, creamy Cajun-style sauce for seafood and fries. A Sam's Table original."
+  "desc": "Tangy, creamy Cajun-style sauce for seafood and fries. A Sam's Table original.",
+  "min": 40,
+  "by": "A Sam's Table original",
+  "blurb": "Tangy, creamy Cajun-style sauce for seafood and fries.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/raising-canes-copycat-sauce.html",
@@ -1513,7 +1751,11 @@ const RECIPES=[
    "garlic powder",
    "Creole seasoning"
   ],
-  "desc": "Tangy, peppery copycat-style dipping sauce for tenders and fries. Recipe by Kari at Southern Bytes."
+  "desc": "Tangy, peppery copycat-style dipping sauce for tenders and fries. Recipe by Kari at Southern Bytes.",
+  "min": 365,
+  "by": "Kari at Southern Bytes",
+  "blurb": "Tangy, peppery copycat-style dipping sauce for tenders and fries.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/oven-roasted-corn-on-the-cob.html",
@@ -1540,7 +1782,11 @@ const RECIPES=[
    "cotija",
    "chili powder"
   ],
-  "desc": "Roast whole ears in the husk, then slide them out silk-free. A Sam's Table original."
+  "desc": "Roast whole ears in the husk, then slide them out silk-free. A Sam's Table original.",
+  "min": 40,
+  "by": "A Sam's Table original",
+  "blurb": "Roast whole ears in the husk, then slide them out silk-free.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/pellet-grill-frozen-chicken-wings.html",
@@ -1562,7 +1808,11 @@ const RECIPES=[
    "rub",
    "wing sauce"
   ],
-  "desc": "Frozen wings straight onto a cold pellet grill, then cranked to 400°F. A Sam's Table original."
+  "desc": "Frozen wings straight onto a cold pellet grill, then cranked to 400°F. A Sam's Table original.",
+  "min": 65,
+  "by": "A Sam's Table original",
+  "blurb": "Frozen wings straight onto a cold pellet grill, then cranked to 400°F.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/pellet-grill-smoked-chicken-drumsticks.html",
@@ -1585,7 +1835,11 @@ const RECIPES=[
    "BBQ sauce"
   ],
   "desc": "Smoked at 250°F, then finished hot for crispy skin. A Sam's Table original.",
-  "img": "images/h-drumsticks-smoker-1.webp"
+  "img": "images/h-drumsticks-smoker-1.webp",
+  "min": 105,
+  "by": "A Sam's Table original",
+  "blurb": "Smoked at 250°F, then finished hot for crispy skin.",
+  "published": "2026-10-14"
  },
  {
   "url": "posts/recipes/slow-cooker-marinara-sauce.html",
@@ -1612,6 +1866,10 @@ const RECIPES=[
    "pepper",
    "bay leaves"
   ],
-  "desc": "Freezer-friendly marinara that cooks itself. Recipe by Star Anastasia at The Skinnyish Dish."
+  "desc": "Freezer-friendly marinara that cooks itself. Recipe by Star Anastasia at The Skinnyish Dish.",
+  "min": 485,
+  "by": "Star Anastasia at The Skinnyish Dish",
+  "blurb": "Freezer-friendly marinara that cooks itself.",
+  "published": "2026-10-14"
  }
-];
+]

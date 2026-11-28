@@ -23,7 +23,7 @@ FONT_OLD = '<link href="%s" rel="stylesheet">' % FONT
 FONT_NEW = ('<link rel="preload" as="style" href="{0}"><link rel="stylesheet" href="{0}" media="print" onload="this.media=\'all\'">'
             '<noscript><link rel="stylesheet" href="{0}"></noscript>').format(FONT)
 OG_DEFAULT = SITE + "/images/og-default.jpg"
-CSS_V = "20261116b"
+CSS_V = "20261128"
 OG_ALT_DEFAULT = "Sam's Table: recipes, reviews and travel food finds"
 PERSON = {"@type": "Person", "@id": SITE + "/#sam", "name": "Sam", "url": SITE + "/about.html"}
 PUBLISHER = {"@type": "Organization", "name": "Sam's Table", "url": SITE + "/"}
