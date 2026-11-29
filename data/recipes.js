@@ -3,6 +3,38 @@
 // Optional: kitchenTest, liked, min (total minutes), by, blurb, published (YYYY-MM-DD).
 const RECIPES=[
  {
+  "url": "posts/recipes/agave-pecan-pie.html",
+  "title": "Agave Pecan Pie",
+  "category": "Desserts",
+  "tags": [
+   "pecan pie",
+   "agave",
+   "Thanksgiving",
+   "no corn syrup",
+   "dessert",
+   "baking",
+   "pie",
+   "vegetarian"
+  ],
+  "ingredients": [
+   "frozen pie crust",
+   "butter",
+   "dark brown sugar",
+   "agave nectar",
+   "eggs",
+   "lemon juice",
+   "pecans",
+   "salt"
+  ],
+  "desc": "This is one of the recipes I like, and it came out great. Pecan pie sweetened with agave instead of corn syrup. Recipe by Bob Dickinson.",
+  "min": 75,
+  "by": "Bob Dickinson",
+  "blurb": "Pecan pie sweetened with agave instead of corn syrup.",
+  "published": "2026-11-28",
+  "liked": true,
+  "img": "images/agave-pecan-pie.webp"
+ },
+ {
   "url": "posts/recipes/southern-deviled-eggs.html",
   "title": "Southern Deviled Eggs",
   "category": "Sides",
