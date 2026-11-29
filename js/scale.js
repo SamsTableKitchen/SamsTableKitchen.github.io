@@ -137,26 +137,145 @@ function scaleYield(t,f){ if(f===1)return t;
   return t.replace(new RegExp(RANGE+'(?!\\s*-?\\s*inch)(?![\\d/])','g'),function(all,a,b){var A=pn(a)*f,Bv=b?pn(b)*f:null;
     function r(x){if(Math.abs(x-Math.round(x))<1e-9)return String(Math.round(x));if(Math.abs(x*2-Math.round(x*2))<1e-9)return nf(x);return x>=3?String(Math.round(x)):nf(x)}
     return r(A)+(Bv!=null?'–'+r(Bv):'')});}
-if(typeof module!=='undefined'){module.exports={scaleLine:scaleLine,scaleYield:scaleYield};return}
+
+function toC(f){var c=(+f-32)*5/9;return +f>=200?Math.round(c/5)*5:Math.round(c)}
+function usToMetric(a,b,unit){
+  var u=unit.toLowerCase().replace(/\.$/,'').replace(/\s+/g,' ');
+  function both(fn,lab){var x=fn(a),y=b!=null?fn(b):null;if(y!=null&&x===y)y=null;return x+(y!=null?'–'+y:'')+' '+lab}
+  if(/^(teaspoons?|tsp)$/.test(u))return both(function(n){return metric(n*5)},'ml');
+  if(/^(tablespoons?|tbsp)$/.test(u))return both(function(n){return metric(n*15)},'ml');
+  if(/^cups?$/.test(u))return both(function(n){return metric(n*240)},'ml');
+  if(/^(fl\.?\s*oz|fluid ounces?)$/.test(u))return both(function(n){return metric(n*30)},'ml');
+  if(/^(ounces?|oz)$/.test(u))return both(function(n){return metric(n*28)},'g');
+  if(/^(lbs?|pounds?)$/.test(u))return both(function(n){return metric(n*454)},'g');
+  return null;}
+function toMetricText(s){
+  if(!s)return s;
+  var ure='(teaspoons?|tsp|tablespoons?|tbsp|cups?|fl\\.?\\s*oz|fluid ounces?|ounces?|oz|lbs?|pounds?)\\b';
+  // Prefer an existing metric parenthetical written next to a US amount, e.g. 1 cup (236 ml) → 236 ml
+  s=s.replace(new RegExp(RANGE+'\\s*'+ure+'\\s*\\(\\s*(\\d+(?:\\.\\d+)?)(?:\\s*(?:–|-|—)\\s*(\\d+(?:\\.\\d+)?))?\\s*(ml|g|kg|l)\\s*\\)','gi'),
+    function(all,a,b,u,m1,m2,mu){return m1+(m2?'–'+m2:'')+' '+mu});
+  s=s.replace(new RegExp(RANGE+'\\s*'+ure,'gi'),function(all,a,b,u){return usToMetric(pn(a),b?pn(b):null,u)||all});
+  // Drop a leftover parenthetical that now repeats the metric amount: 120 ml (120 ml)
+  s=s.replace(/(\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*(?:ml|g|kg|l))\s*\(\s*\1\s*\)/gi,function(_,a){return a});
+  s=s.replace(/(\d+(?:\.\d+)?)(?:\s*(?:–|-|—)\s*(\d+(?:\.\d+)?))?\s*°\s*F\s*\(\s*(\d+(?:\.\d+)?)(?:\s*(?:–|-|—)\s*(\d+(?:\.\d+)?))?\s*°\s*C\s*\)/gi,function(_,f1,f2,c1,c2){return c1+(c2?'–'+c2:'')+'°C'});
+  s=s.replace(/(\d+(?:\.\d+)?)(?:\s*(?:–|-|—)\s*(\d+(?:\.\d+)?))?\s*°\s*F\b/gi,function(_,a,b){return toC(a)+(b?'–'+toC(b):'')+'°C'});
+  return s;}
+if(typeof module!=='undefined'){module.exports={scaleLine:scaleLine,scaleYield:scaleYield,toMetricText:toMetricText,toC:toC};return}
+var UKEY='st-units';
+function getUnits(){try{return localStorage.getItem(UKEY)==='metric'?'metric':'us'}catch(e){return 'us'}}
+function setUnits(u){try{localStorage.setItem(UKEY,u)}catch(e){}}
+function css(){
+  if(document.getElementById('st-scaler-css'))return;
+  var s=document.createElement('style');s.id='st-scaler-css';
+  s.textContent='.scaler-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:2px 0 8px}'+
+    '.scaler-tools .scaler{margin:0}'+
+    '.scaler-shop{font:inherit;font-size:.85rem;font-weight:700;letter-spacing:.03em;min-height:40px;padding:6px 16px;border:1px solid var(--line,#ddd);border-radius:999px;background:var(--card,#fff);color:var(--ink,#222);cursor:pointer}'+
+    '.scaler-shop:hover,.scaler-shop:focus-visible{border-color:var(--terra,#8a5a3a);color:var(--terra,#8a5a3a)}'+
+    '.scaler-shop[data-copied]{background:var(--olive,#5b6b3a);color:#fff;border-color:var(--olive,#5b6b3a)}'+
+    '@media print{.scaler-tools,.scaler,.scaler-note,.scaler-shop{display:none!important}}';
+  document.head.appendChild(s);}
+function isMobileShare(){
+  if(typeof navigator.share!=='function')return false;
+  try{if(window.matchMedia('(max-width:720px)').matches)return true}catch(e){}
+  return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||'');}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
+  return new Promise(function(res,rej){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')?res():rej(new Error('copy failed'))}catch(e){rej(e)}
+    finally{document.body.removeChild(ta)}});}
+function isSectionLi(li){
+  var t=li.textContent.replace(/\s+/g,' ').trim();
+  if(!t)return true;
+  if(li.classList.contains('section')||li.classList.contains('ing-section'))return true;
+  var b=li.querySelector('b,strong');
+  if(b&&b.textContent.replace(/\s+/g,' ').trim()===t)return true;
+  if(/^[A-Za-z][^:]{0,48}:$/.test(t))return true;
+  return false;}
 function init(){
+  css();
   var h=[].slice.call(document.querySelectorAll('.recipe h3')).filter(function(x){return /ingredients/i.test(x.textContent)})[0];
   if(!h)return;var box=h.parentNode,lis=[].slice.call(box.querySelectorAll('li'));if(!lis.length)return;
   var yEl=null;[].slice.call(document.querySelectorAll('.recipe .meta div')).forEach(function(d){var b=d.querySelector('b');if(b&&/serves|makes|yield/i.test(b.textContent)&&/\d/.test(d.textContent))yEl=d.querySelector('span')});
   var yOrig=yEl&&yEl.textContent;
   var orig=lis.map(function(li){return [].slice.call(li.childNodes).filter(function(n){return n.nodeType===3}).map(function(n){return [n,n.nodeValue]})});
-  var bar=document.createElement('div');bar.className='scaler noprint';bar.setAttribute('role','group');bar.setAttribute('aria-label','Recipe size');
+  var skip=new Set();orig.forEach(function(pairs){pairs.forEach(function(p){skip.add(p[0])})});
+  if(yEl){[].slice.call(yEl.childNodes).forEach(function(n){if(n.nodeType===3)skip.add(n)})}
+  var recipe=h.closest('article.recipe')||h.closest('.recipe')||document.querySelector('article.recipe')||document.querySelector('.recipe');
+  var extra=[];
+  function walk(n){
+    if(!n)return;
+    if(n.nodeType===1){
+      if(/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.tagName))return;
+      if(n.classList&&(n.classList.contains('scaler-tools')||n.classList.contains('scaler')||n.classList.contains('scaler-note')||n.classList.contains('scaler-shop')))return;
+      for(var c=n.firstChild;c;c=c.nextSibling)walk(c);
+    }else if(n.nodeType===3){
+      if(skip.has(n))return;
+      if(/°\s*F|\bFahrenheit\b|\bcups?\b|\btbsp\b|\btsp\b|\boz\b|\blbs?\b|\bpounds?\b|\bounces?\b|\btablespoons?\b|\bteaspoons?\b|\bfl\.?\s*oz\b/i.test(n.nodeValue||''))
+        extra.push([n,n.nodeValue]);
+    }
+  }
+  if(recipe)walk(recipe);
+  var tools=document.createElement('div');tools.className='scaler-tools noprint';
+  var bar=document.createElement('div');bar.className='scaler';bar.setAttribute('role','group');bar.setAttribute('aria-label','Recipe size');
   bar.innerHTML='<span class="scaler-l" aria-hidden="true">Make</span>'+[['0.5','½×','Half recipe'],['1','1×','Original recipe'],['1.5','1.5×','1.5 times recipe'],['2','2×','Double recipe']].map(function(o){return '<button type="button" data-f="'+o[0]+'" aria-label="'+o[2]+'" aria-pressed="'+(o[0]=='1')+'">'+o[1]+'</button>'}).join('');
+  var units=document.createElement('div');units.className='scaler scaler-units';units.setAttribute('role','group');units.setAttribute('aria-label','Units');
+  units.innerHTML='<span class="scaler-l" aria-hidden="true">Units</span>'+
+    '<button type="button" data-u="us" aria-pressed="true">US</button>'+
+    '<button type="button" data-u="metric" aria-pressed="false">Metric</button>';
+  var shop=document.createElement('button');shop.type='button';shop.className='scaler-shop';shop.textContent='Shopping list';
+  tools.appendChild(bar);tools.appendChild(units);tools.appendChild(shop);
   var note=document.createElement('p');note.className='scaler-note';note.setAttribute('aria-live','polite');
-  h.insertAdjacentElement('afterend',bar);bar.insertAdjacentElement('afterend',note);
-  function apply(f){
+  h.insertAdjacentElement('afterend',tools);tools.insertAdjacentElement('afterend',note);
+  var curF=1;
+  function apply(f,mode){
+    if(f!=null)curF=f;else f=curF;
+    mode=mode||getUnits();
     var bad=0;
     lis.forEach(function(li,i){li.classList.remove('ns');
       orig[i].forEach(function(p,j){var r=j===0?scaleLine(p[1],f):{t:p[1],ok:true};
-        p[0].nodeValue=r.t;if(!r.ok&&f!==1){li.classList.add('ns');bad++}})});
-    if(yEl)yEl.textContent=scaleYield(yOrig,f);
+        var t=r.t;if(mode==='metric')t=toMetricText(t);
+        p[0].nodeValue=t;if(!r.ok&&f!==1){li.classList.add('ns');bad++}})});
+    if(yEl){var y=scaleYield(yOrig,f);yEl.textContent=mode==='metric'?toMetricText(y):y}
+    extra.forEach(function(p){p[0].nodeValue=mode==='metric'?toMetricText(p[1]):p[1]});
     [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.f===f))});
+    [].forEach.call(units.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.u===mode))});
     note.textContent=f===1?'':(f===.5?'Halved. ':f===2?'Doubled. ':'1.5×. ')+'Cooking times and pan size may need adjusting.'+(bad?' Amounts marked * stay as written, so adjust those yourself.':'');}
+  function listText(){
+    var title=(document.querySelector('article.recipe h1, .recipe h1, h1')||{textContent:'Recipe'}).textContent.trim();
+    var scale=curF===1?'':(curF===.5?' (½×)':curF===2?' (2×)':' (1.5×)');
+    var lines=[];
+    lis.forEach(function(li){
+      var t=li.textContent.replace(/\s+/g,' ').replace(/\s+\*$/,'').trim();
+      if(!t)return;
+      if(isSectionLi(li)){lines.push('',t);return}
+      lines.push('• '+t);
+    });
+    return title+scale+'\n\n'+lines.join('\n').replace(/^\n+/,'');}
+  function copied(){
+    shop.textContent='Copied';shop.setAttribute('data-copied','1');
+    window.clearTimeout(shop._t);
+    shop._t=window.setTimeout(function(){shop.textContent='Shopping list';shop.removeAttribute('data-copied')},2000);}
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(+b.dataset.f)});
+  units.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setUnits(b.dataset.u);apply(curF,b.dataset.u)});
+  shop.addEventListener('click',function(){
+    var text=listText();
+    copyText(text).then(function(){
+      copied();
+      if(isMobileShare()){
+        var title=(document.querySelector('h1')||{textContent:'Shopping list'}).textContent.trim();
+        navigator.share({title:title,text:text}).catch(function(){});
+      }
+    }).catch(function(){
+      if(isMobileShare()){
+        var title=(document.querySelector('h1')||{textContent:'Shopping list'}).textContent.trim();
+        navigator.share({title:title,text:text}).then(copied).catch(function(){});
+      }
+    });
+  });
+  apply(1,getUnits());
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
