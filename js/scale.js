@@ -100,7 +100,7 @@ function scaleUnits(s,f){
 function scaleLine(text,f){
   if(f===1)return {t:text,ok:true};
   var low=text.toLowerCase();
-  if(!/\d|[½⅓⅔¼¾⅛]/.test(text))return {t:text,ok:true,fixed:true};
+  if(!/\d|[½⅓⅔¼¾⅛⅜⅝⅞]/.test(text))return {t:text,ok:true,fixed:true};
   if(/^\s*(pinch|a pinch|dash)/i.test(text))return {t:text,ok:true,fixed:true};
   var m=text.match(new RegExp('^(\\s*(?:juice of|zest of|about|a heaping|heaping)?\\s*)'+RANGE+'(\\s*)','i'));
   if(!m)return {t:text,ok:false};
@@ -161,7 +161,18 @@ function toMetricText(s){
   s=s.replace(/(\d+(?:\.\d+)?)(?:\s*(?:–|-|—)\s*(\d+(?:\.\d+)?))?\s*°\s*F\s*\(\s*(\d+(?:\.\d+)?)(?:\s*(?:–|-|—)\s*(\d+(?:\.\d+)?))?\s*°\s*C\s*\)/gi,function(_,f1,f2,c1,c2){return c1+(c2?'–'+c2:'')+'°C'});
   s=s.replace(/(\d+(?:\.\d+)?)(?:\s*(?:–|-|—)\s*(\d+(?:\.\d+)?))?\s*°\s*F\b/gi,function(_,a,b){return toC(a)+(b?'–'+toC(b):'')+'°C'});
   return s;}
-if(typeof module!=='undefined'){module.exports={scaleLine:scaleLine,scaleYield:scaleYield,toMetricText:toMetricText,toC:toC};return}
+
+function scaleFreeText(s,f){
+  if(!s||f===1)return s;
+  var held=[];
+  function park(all){held.push(all);return '§§H'+held.length+'§§'}
+  // Technique and ratio phrases should stay as written
+  s=s.replace(/\b((?:\d+\s*)?[½⅓⅔¼¾⅛⅜⅝⅞]|\d+(?:\/\d+)?)\s*(cups?|tbsp|tsp|tablespoons?|teaspoons?)\s+at a time\b/gi,park);
+  s=s.replace(/\b((?:\d+\s*)?[½⅓⅔¼¾⅛⅜⅝⅞]|\d+(?:\.\d+)?)\s*(cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?)\b[^.?!]{0,50}\bgallons?\b/gi,park);
+  s=s.replace(/\b\d+\s*lbs?\b(?=, and press|, Light)/gi,park);
+  s=scaleUnits(s,f);
+  return s.replace(/§§H(\d+)§§/g,function(_,n){return held[+n-1]});}
+if(typeof module!=='undefined'){module.exports={scaleLine:scaleLine,scaleYield:scaleYield,toMetricText:toMetricText,toC:toC,scaleFreeText:scaleFreeText,scaleUnits:scaleUnits};return}
 var UKEY='st-units';
 function getUnits(){try{return localStorage.getItem(UKEY)==='metric'?'metric':'us'}catch(e){return 'us'}}
 function setUnits(u){try{localStorage.setItem(UKEY,u)}catch(e){}}
@@ -213,7 +224,7 @@ function init(){
       for(var c=n.firstChild;c;c=c.nextSibling)walk(c);
     }else if(n.nodeType===3){
       if(skip.has(n))return;
-      if(/°\s*F|\bFahrenheit\b|\bcups?\b|\btbsp\b|\btsp\b|\boz\b|\blbs?\b|\bpounds?\b|\bounces?\b|\btablespoons?\b|\bteaspoons?\b|\bfl\.?\s*oz\b/i.test(n.nodeValue||''))
+      if(/°\s*F|\bFahrenheit\b|\bcups?\b|\btbsp\b|\btsp\b|\boz\b|\blbs?\b|\bpounds?\b|\bounces?\b|\btablespoons?\b|\bteaspoons?\b|\bfl\.?\s*oz\b|\bcans?\b|\bboxes\b|\bbox\b|\bml\b|\bkg\b|\d\s*g\b/i.test(n.nodeValue||''))
         extra.push([n,n.nodeValue]);
     }
   }
@@ -239,7 +250,7 @@ function init(){
         var t=r.t;if(mode==='metric')t=toMetricText(t);
         p[0].nodeValue=t;if(!r.ok&&f!==1){li.classList.add('ns');bad++}})});
     if(yEl){var y=scaleYield(yOrig,f);yEl.textContent=mode==='metric'?toMetricText(y):y}
-    extra.forEach(function(p){p[0].nodeValue=mode==='metric'?toMetricText(p[1]):p[1]});
+    extra.forEach(function(p){var t=scaleFreeText(p[1],f);p[0].nodeValue=mode==='metric'?toMetricText(t):t});
     [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.f===f))});
     [].forEach.call(units.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.u===mode))});
     note.textContent=f===1?'':(f===.5?'Halved. ':f===2?'Doubled. ':'1.5×. ')+'Cooking times and pan size may need adjusting.'+(bad?' Amounts marked * stay as written, so adjust those yourself.':'');}
