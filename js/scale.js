@@ -20,19 +20,48 @@ function plural(u,n){return n>1+1e-9?u:u}
 // unit table
 var VOL={tsp:1,teaspoon:1,tbsp:3,tablespoon:3,cup:48};
 var UNIT='(teaspoons?|tsp|tablespoons?|tbsp|cups?|fl\\.? oz|oz|ounces?|lbs?|pounds?|g|kg|ml|liters?|l|inch(?:es)?|drops?|cloves?|stalks?|cans?|tins?|jars?|boxes|box|packets?|packages?|blocks?|sticks?|bunch(?:es)?|handfuls?|heads?|slices?|pieces?)\\b';
-function vol(tsp,abbr,orig){ // tsp -> kitchen-friendly words
+function snapTo(x,allowed){
+  var best=allowed[0],bd=Math.abs(x-best);
+  for(var i=1;i<allowed.length;i++){
+    var d=Math.abs(x-allowed[i]);
+    if(d<bd-1e-12){bd=d;best=allowed[i];}
+    else if(d-bd<=1e-12&&allowed[i]>best)best=allowed[i];
+  }
+  return best;}
+function showQ(n,names,fracs){
+  var w=Math.floor(n+1e-9),r=n-w,lab='',fv=0;
+  if(r>1e-9){
+    var best=fracs[0],bd=9;
+    fracs.forEach(function(f){var d=Math.abs(r-f[0]);if(d<bd-1e-12){bd=d;best=f;}else if(d-bd<=1e-12&&f[0]>best[0])best=f;});
+    if(best[0]>=1-1e-9){w++;lab='';fv=0;}
+    else{lab=best[1];fv=best[0];}
+  }
+  var val=w+fv, qty=(w?String(w):'')+lab;
+  if(!qty)qty='0';
+  return qty+' '+(val>1+1e-9?names[1]:names[0]);}
+function nfOz(x){
+  var allowed=[];
+  for(var i=0;i<=Math.ceil(x)+1;i++)[0,.25,.5,.75].forEach(function(f){allowed.push(i+f)});
+  var n=snapTo(Math.max(0,x),allowed), w=Math.floor(n+1e-9), r=n-w, lab=r>=.75-1e-9?'¾':r>=.5-1e-9?'½':r>=.25-1e-9?'¼':'';
+  if(w===0&&!lab)return '¼';
+  return (w?String(w):'')+lab;}
+function vol(tsp,abbr,orig){ // tsp -> kitchen-friendly measurable amounts
   var T=abbr?['tsp','tsp']:['teaspoon','teaspoons'],B=abbr?['tbsp','tbsp']:['tablespoon','tablespoons'],C=['cup','cups'];
-  function w(n,a){return nf(n,1)+' '+(n>1+1e-9?a[1]:a[0])}
-  function near(x,st){return Math.abs(x/st-Math.round(x/st))<.02}
-  function niceCup(c){var r=c-Math.floor(c);return [0,.25,1/3,.5,2/3,.75].some(function(v){return Math.abs(r-v)<.01})}
-  function tspW(t){ if(near(t,.125)&&!near(t,.25)&&t<1){var q=Math.floor(t*4)/4;return (q?nf(q)+' + ':'')+'⅛ '+T[0]} return w(Math.round(t*8)/8,T)}
-  function tbspW(t){if(orig=='tsp'&&t<=8+1e-9&&!near(t,1.5))return tspW(t);var b=t/3,wb=near(t,1.5)?Math.round(b*2)/2:Math.floor(b+1e-9),r=t-wb*3; if(r<.05)return w(wb,B); return (wb?w(wb,B)+' + ':'')+tspW(r)}
-  var c=tsp/48;
-  if(tsp>=12-1e-9&&niceCup(c))return w(c,C);
-  if(tsp<3-1e-9)return tspW(tsp);
-  if(tsp<=18+1e-9||orig!='cup'&&tsp<24)return tbspW(tsp);
-  var cw=[0,.25,1/3,.5,2/3,.75].map(function(v){return Math.floor(c)+v}).filter(function(v){return v<=c+1e-9}).pop();
-  return w(cw,C)+' + '+tbspW(tsp-cw*48);}
+  var TSPF=[[.125,'⅛'],[.25,'¼'],[.5,'½'],[.75,'¾']];
+  var TBF=[[.5,'½']];
+  var CUPF=[[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']];
+  if(tsp<0.125-1e-9)return 'a pinch';
+  if(tsp<3-1e-9){
+    var s=snapTo(tsp,[.125,.25,.5,.75,1,1.5,2,2.5,3]);
+    if(s>=3-1e-9)return showQ(1,B,TBF);
+    return showQ(s,T,TSPF);}
+  if(tsp<12-1e-9){
+    var b=snapTo(tsp/3,[1,1.5,2,2.5,3,4]);
+    if(b>=4-1e-9)return showQ(.25,C,CUPF);
+    return showQ(b,B,TBF);}
+  var c=tsp/48,w=Math.floor(c+1e-9),rf=snapTo(c-w,[0,.25,1/3,.5,2/3,.75,1]);
+  if(rf>=1-1e-9){w++;rf=0;}
+  return showQ(w+rf,C,CUPF);}
 function metric(x){if(x<10)return Math.max(1,Math.round(x*2)/2);if(x<100)return Math.round(x/5)*5;if(x<500)return Math.round(x/10)*10;return Math.round(x/25)*25;}
 function fmtQ(a,b,unit,f,ctx){ // returns string or null
   var u=(unit||'').toLowerCase().replace(/\.$/,''),A=a*f,Bv=b!=null?b*f:null;
@@ -53,11 +82,11 @@ function fmtQ(a,b,unit,f,ctx){ // returns string or null
     if(Bv!=null&&r(A)==r(Bv)){r=function(x){return Math.round(x*2)/2}}
     return r(A)+(Bv!=null?'–'+r(Bv):'')+(unit==='g'||unit==='ml'?' ':' ')+unit;}
   if(key=='oz'||key=='ounce'||key=='fl oz'||key=='fl. oz'){
-    if(key!='fl oz'&&key!='fl. oz'&&Bv==null&&A>=16-1e-9&&fits(A/16)&&Math.abs(A/16*4-Math.round(A/16*4))<.02)return nf(A/16)+' lb';
-    return nf(A)+(Bv!=null?'–'+nf(Bv):'')+' '+unit;}
+    if(key!='fl oz'&&key!='fl. oz'&&Bv==null&&A>=16-1e-9){var lb=A/16,lr=lb-Math.floor(lb+1e-9);if([0,.25,.5,.75].some(function(v){return Math.abs(lr-v)<.02}))return nfOz(lb)+' lb';}
+    return nfOz(A)+(Bv!=null?'–'+nfOz(Bv):'')+' '+unit;}
   if(key=='lb'||key=='pound'){var lab=key=='pound'?(A>1?'pounds':'pound'):(A>1&&/lbs/.test(u)?'lbs':'lb');
-    if(Bv==null&&A<1-1e-9&&!fits(A*4))return nf(A*16)+' oz';
-    return nf(A)+(Bv!=null?'–'+nf(Bv):'')+' '+lab;}
+    if(Bv==null&&A<1-1e-9){var lr=A-Math.floor(A+1e-9);if(![0,.25,.5,.75].some(function(v){return Math.abs(lr-v)<.02}))return nfOz(A*16)+' oz';}
+    return nfOz(A)+(Bv!=null?'–'+nfOz(Bv):'')+' '+lab;}
   return null;}
 // countables
 var HALVABLE=/\b(onions?|lemons?|limes?|oranges?|carrots?|cucumbers?|jalapeños?|shallots?|peppers?|tomato(?:es)?|avocados?|lemon|breasts?|zucchinis?|apples?|potato(?:es)?|stalks?|sticks?|heads?|bunch(?:es)?|cans?|tins?|jars?|blocks?|packets?|packages?|box(?:es)?|inch(?:es)?|handfuls?|chilies|chilis?)\b/i;
