@@ -3,6 +3,42 @@
 // Optional: kitchenTest, liked, min (total minutes), by, blurb, published (YYYY-MM-DD).
 const RECIPES=[
  {
+  "url": "posts/recipes/balsamic-braised-chuck-steak.html",
+  "title": "Balsamic Braised Chuck Steak",
+  "category": "Mains",
+  "tags": [
+   "balsamic",
+   "chuck steak",
+   "pot roast",
+   "braise",
+   "tomato",
+   "beef",
+   "pasta",
+   "tortellini",
+   "Worcestershire",
+   "oven"
+  ],
+  "ingredients": [
+   "chuck steak",
+   "onion",
+   "garlic",
+   "thyme",
+   "rosemary",
+   "balsamic vinegar",
+   "beef broth",
+   "Worcestershire",
+   "San Marzano tomatoes",
+   "tortellini",
+   "Parmesan"
+  ],
+  "desc": "This is one of the recipes I like, and it came out great. Chuck steak braised in a balsamic-tomato sauce, served over cheese tortellini. Recipe by Everyday Is Feast Day.",
+  "min": 240,
+  "by": "Everyday Is Feast Day",
+  "blurb": "Chuck steak braised in a balsamic-tomato sauce, served over pasta.",
+  "published": "2026-12-04",
+  "liked": true
+ },
+ {
   "url": "posts/recipes/agave-pecan-pie.html",
   "title": "Agave Pecan Pie",
   "category": "Desserts",
