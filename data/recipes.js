@@ -3,6 +3,43 @@
 // Optional: kitchenTest, liked, min (total minutes), by, blurb, published (YYYY-MM-DD).
 const RECIPES=[
  {
+  "url": "posts/recipes/pressure-cooker-carnitas.html",
+  "title": "Pressure Cooker Carnitas",
+  "category": "Mains",
+  "tags": [
+   "carnitas",
+   "pressure cooker",
+   "Instant Pot",
+   "pork shoulder",
+   "Mexican Coca-Cola",
+   "orange",
+   "Mexican",
+   "tacos"
+  ],
+  "ingredients": [
+   "pork shoulder",
+   "neutral oil",
+   "onion powder",
+   "garlic powder",
+   "cumin",
+   "chili powder",
+   "oregano",
+   "thyme",
+   "bay leaves",
+   "oranges",
+   "lime",
+   "sweet onion",
+   "garlic",
+   "Mexican Coca-Cola",
+   "chicken stock"
+  ],
+  "desc": "Pork shoulder pressure cooked with orange, lime, and Mexican Coca-Cola until fall-apart tender, then shredded and crisped under the broiler. Recipe by Ian Fujimoto.",
+  "by": "Ian Fujimoto",
+  "blurb": "Pork shoulder pressure cooked with orange, lime, and Mexican Coca-Cola until fall-apart tender, then shredded and crisped under the broiler.",
+  "published": "2026-12-07",
+  "img": "images/pressure-cooker-carnitas.webp"
+ },
+ {
   "url": "posts/recipes/balsamic-braised-chuck-steak.html",
   "title": "Balsamic Braised Chuck Steak",
   "category": "Mains",
