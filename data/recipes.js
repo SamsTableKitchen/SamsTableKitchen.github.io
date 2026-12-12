@@ -1826,8 +1826,7 @@ const RECIPES=[
    "dip",
    "dipping sauce",
    "no cook",
-   "quick",
-   "original"
+   "quick"
   ],
   "ingredients": [
    "Miracle Whip",
@@ -1837,9 +1836,9 @@ const RECIPES=[
    "brown sugar",
    "lemon juice"
   ],
-  "desc": "Sweet, tangy restaurant-style honey mustard. A Sam's Table original.",
+  "desc": "Sweet, tangy restaurant-style honey mustard. Recipe by G_Bque.",
   "min": 5,
-  "by": "A Sam's Table original",
+  "by": "Recipe by G_Bque",
   "blurb": "Sweet, tangy restaurant-style honey mustard.",
   "published": "2026-10-14"
  },

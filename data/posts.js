@@ -685,7 +685,7 @@ const POSTS=[
 "type": "Recipe",
 "kicker": "Recipe · Sauces",
 "title": "Childhood Honey Mustard",
-"desc": "Sweet, tangy restaurant-style honey mustard. A Sam's Table original.",
+"desc": "Sweet, tangy restaurant-style honey mustard. Recipe by G_Bque.",
 "img": "",
 "alt": "",
 "o": 56
