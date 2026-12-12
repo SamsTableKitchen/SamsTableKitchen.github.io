@@ -3,6 +3,42 @@
 // Optional: kitchenTest, liked, min (total minutes), by, blurb, published (YYYY-MM-DD).
 const RECIPES=[
  {
+  "url": "posts/recipes/fried-chicken-sandwich.html",
+  "title": "Fried Chicken Sandwich",
+  "category": "Mains",
+  "tags": [
+   "fried chicken",
+   "chicken sandwich",
+   "chicken breast",
+   "buttermilk",
+   "potato starch",
+   "gochujang",
+   "miso",
+   "challah",
+   "sandwich",
+   "dipping sauce"
+  ],
+  "ingredients": [
+   "chicken breasts",
+   "buttermilk",
+   "all-purpose flour",
+   "potato starch",
+   "baking powder",
+   "eggs",
+   "mayonnaise",
+   "gochujang",
+   "white miso",
+   "peanut oil",
+   "challah buns",
+   "dill pickles",
+   "butter lettuce"
+  ],
+  "desc": "Crispy fried chicken breast with a craggy, double-dredged coating, served on a butter-toasted challah bun with gochujang-miso mayo, dill pickles, and butter lettuce. Recipe by ThatDudeCanCook.",
+  "by": "ThatDudeCanCook",
+  "blurb": "Crispy fried chicken breast with a craggy, double-dredged coating, served on a butter-toasted challah bun with gochujang-miso mayo, dill pickles, and butter lettuce.",
+  "published": "2026-12-11"
+ },
+ {
   "url": "posts/recipes/pressure-cooker-carnitas.html",
   "title": "Pressure Cooker Carnitas",
   "category": "Mains",
