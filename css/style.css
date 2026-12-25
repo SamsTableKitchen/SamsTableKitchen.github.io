@@ -340,7 +340,7 @@ body.cook-mode .recipe ol li,body.cook-mode .recipe ul li{font-size:1.12em;line-
   .recipe .meta,.recipe li,.recipe .cols>div{break-inside:avoid;page-break-inside:avoid}
 }
 
-/* Recipes index UI (20261128) */
+/* Recipes index UI (20261223) */
 .recipes-head{padding:36px 0 16px}
 .recipes-head p{max-width:640px}
 .recipes-head p a{font-weight:700;text-decoration:none}
@@ -386,3 +386,20 @@ body.cook-mode .recipe ol li,body.cook-mode .recipe ul li{font-size:1.12em;line-
   .rbar{position:static;border:0}
 }
 
+
+/* Print-friendly recipe card: print only the title, ingredients, and steps. */
+@media print{
+  #recipe-card > *:not(h2):not(.cols){display:none!important}
+  #recipe-card .cols ~ *{display:none!important}
+  #recipe-card .cols .step-photo{display:none!important}
+  #recipe-card{padding:0!important}
+  #recipe-card h2{margin-top:0}
+}
+
+/* Reviews map */
+.reviews-map-sec{padding-bottom:8px}.reviews-map-note{margin:0 0 12px;color:#5C5650}
+#reviews-map{height:460px;border:1px solid var(--line);border-radius:4px;margin-bottom:12px;z-index:0}
+@media(max-width:720px){#reviews-map{height:340px}}
+.reviews-map-details{margin:0 0 36px}.reviews-map-details summary{cursor:pointer;font-weight:700}
+.reviews-map-list{columns:2;gap:24px;padding-left:20px;margin:10px 0 0}.reviews-map-list li{break-inside:avoid;margin:0 0 6px}.reviews-map-list span{color:#5C5650;font-size:.9em}
+@media(max-width:720px){.reviews-map-list{columns:1}}
