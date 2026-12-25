@@ -3,6 +3,35 @@
 // Optional: kitchenTest, liked, min (total minutes), by, blurb, published (YYYY-MM-DD).
 const RECIPES=[
  {
+  "url": "posts/recipes/smoked-rack-of-pork.html",
+  "title": "Smoked Rack of Pork",
+  "category": "Mains",
+  "tags": [
+   "pork",
+   "rack of pork",
+   "pork loin",
+   "pellet grill",
+   "smoked",
+   "BBQ",
+   "original"
+  ],
+  "ingredients": [
+   "pork loin rack",
+   "yellow mustard",
+   "pork rub",
+   "fruit jam",
+   "Dijon mustard",
+   "apple cider vinegar",
+   "butter"
+  ],
+  "desc": "A frenched rack of pork tied with butcher's twine, seasoned over a mustard binder, and smoked on a pellet grill at 300°F, then finished with a glossy fruit jam glaze. A Sam's Table original.",
+  "min": 150,
+  "by": "A Sam's Table original",
+  "blurb": "A frenched rack of pork tied with butcher's twine, seasoned over a mustard binder, and smoked on a pellet grill at 300°F, then finished with a glossy fruit jam glaze.",
+  "published": "2026-12-24",
+  "img": "images/smoked-rack-of-pork.webp"
+ },
+ {
   "url": "posts/recipes/fried-chicken-sandwich.html",
   "title": "Fried Chicken Sandwich",
   "category": "Mains",
